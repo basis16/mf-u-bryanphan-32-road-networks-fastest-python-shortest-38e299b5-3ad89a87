@@ -55,6 +55,10 @@ def main():
     check([(4, [0], [(0, 1, 0), (1, 2, 0), (2, 3, 0), (0, 3, 5)])], "zero roads")
     check([(2, [0], [(0, 1, 9), (0, 1, 3), (0, 1, 7), (1, 0, 1)])], "parallel roads")
     check([(6, [0, 5], [(0, 1, 2), (5, 4, 3), (4, 3, 3)])], "unreachable middle")
+    # Repeated hubs must settle once (Dial and heap paths alike).
+    check([(3, [0, 0], [(0, 1, 5), (1, 2, 5)])], "duplicate hub, small weights")
+    check([(3, [0, 0, 1], [(0, 2, 100), (1, 2, 100)])], "duplicate hub, big weights")
+    check([(5, [2, 2, 2], [])], "duplicate hub, no roads")
     # Distances past 2**32 and a sum past 10**13: long chain of 1e6 roads.
     n = 5000
     chain = [(i, i + 1, 1_000_000) for i in range(n - 1)]

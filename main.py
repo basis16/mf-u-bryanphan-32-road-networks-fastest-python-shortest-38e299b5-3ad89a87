@@ -48,7 +48,9 @@ def solve(data):
         n = next(it)
         m = next(it)
         s = next(it)
-        hubs = list(islice(it, s))
+        # Dedupe hubs: a repeated hub would otherwise settle (and be
+        # counted) twice, triggering the all-settled early exit early.
+        hubs = list(dict.fromkeys(islice(it, s)))
         adj = [[] for _ in range(n)]
         seg = islice(it, 3 * m)
         big = 0
@@ -92,7 +94,7 @@ def solve(data):
             for h in hubs:
                 dist[h] = 0
                 buckets[0].append(h)
-            pending = s
+            pending = len(hubs)
             d = 0
             bi = 0
             while pending:
